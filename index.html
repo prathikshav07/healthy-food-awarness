@@ -12,7 +12,6 @@
 
   <header class="navbar">
     <a href="index.html" class="logo">🥗 Healthy Bites</a>
-
     <nav>
       <a href="#home">Home</a>
       <a href="#categories">Food Categories</a>
@@ -23,6 +22,7 @@
   </header>
 
   <main id="homeContent">
+
     <section class="hero" id="home">
       <div class="hero-text">
         <span class="tag">EAT WELL • LIVE WELL</span>
@@ -35,9 +35,8 @@
       </div>
 
       <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
-          alt="Fresh and colourful healthy vegetable salad">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
+          alt="Healthy vegetable salad">
       </div>
     </section>
 
@@ -45,9 +44,8 @@
       <span class="tag">ABOUT OUR WEBSITE</span>
       <h2>Make Healthy Choices Every Day</h2>
       <p>
-        Healthy Bites is an educational website that helps people
-        understand nutritious food, learn healthy eating habits, and
-        discover simple meal ideas for everyday life.
+        Healthy Bites helps people understand nutritious food,
+        healthy eating habits and simple meal ideas.
       </p>
     </section>
 
@@ -55,50 +53,51 @@
       <div class="section-heading">
         <span class="tag">EXPLORE</span>
         <h2>Healthy Food Categories</h2>
-        <p>Include a variety of foods in your daily meals.</p>
+        <p>Click any food category to learn more.</p>
       </div>
 
       <div class="card-grid">
-        <article class="food-card">
+
+        <article class="food-card" data-food="fruits" role="button" tabindex="0">
           <div class="food-icon">🍎</div>
           <h3>Fruits</h3>
-          <p>Apples, bananas, oranges and other fruits provide vitamins,
-          minerals and fibre.</p>
+          <p>Apples, bananas, oranges and other fruits.</p>
         </article>
 
-        <article class="food-card">
+        <article class="food-card" data-food="vegetables" role="button" tabindex="0">
           <div class="food-icon">🥦</div>
           <h3>Vegetables</h3>
-          <p>Leafy greens, carrots and broccoli provide essential
-          nutrients and fibre.</p>
+          <p>Leafy greens, carrots and broccoli.</p>
         </article>
 
-        <article class="food-card">
+        <article class="food-card" data-food="grains" role="button" tabindex="0">
           <div class="food-icon">🌾</div>
           <h3>Whole Grains</h3>
-          <p>Oats, whole-wheat foods and millets provide energy and fibre.</p>
+          <p>Oats, whole wheat and millets.</p>
         </article>
 
-        <article class="food-card">
+        <article class="food-card" data-food="protein" role="button" tabindex="0">
           <div class="food-icon">🥚</div>
           <h3>Protein Foods</h3>
-          <p>Eggs, beans, lentils, nuts and other protein-rich foods
-          support growth and repair.</p>
+          <p>Eggs, beans, lentils and nuts.</p>
         </article>
 
-        <article class="food-card">
+        <article class="food-card" data-food="calcium" role="button" tabindex="0">
           <div class="food-icon">🥛</div>
           <h3>Calcium-Rich Foods</h3>
-          <p>Milk, curd and suitable fortified alternatives help support
-          healthy bones.</p>
+          <p>Milk, curd and ragi.</p>
         </article>
 
-        <article class="food-card">
+        <article class="food-card" data-food="water" role="button" tabindex="0">
           <div class="food-icon">💧</div>
           <h3>Water</h3>
-          <p>Drink water regularly to stay hydrated throughout the day.</p>
+          <p>Learn why drinking water is important.</p>
         </article>
+
       </div>
+
+      <!-- Selected food category details appear here -->
+      <div id="foodDetails" class="food-card hidden" aria-live="polite"></div>
     </section>
 
     <section class="tips-section section" id="tips">
@@ -121,7 +120,7 @@
           <span>💧</span>
           <div>
             <h3>Drink Enough Water</h3>
-            <p>Keep water available and drink regularly throughout the day.</p>
+            <p>Drink water regularly throughout the day.</p>
           </div>
         </div>
 
@@ -152,9 +151,8 @@
 
       <div class="meal-grid">
         <article class="meal-card">
-          <img
-            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80"
-            alt="A balanced breakfast with fruit and nutritious foods">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80"
+            alt="Healthy breakfast">
           <div class="meal-content">
             <span class="meal-label">BREAKFAST</span>
             <h3>Oats and Fresh Fruit</h3>
@@ -163,24 +161,22 @@
         </article>
 
         <article class="meal-card">
-          <img
-            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
-            alt="Fresh vegetable salad for a balanced meal">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
+            alt="Vegetable-rich lunch">
           <div class="meal-content">
             <span class="meal-label">LUNCH</span>
             <h3>Vegetable-Rich Meal</h3>
-            <p>Rice or whole grains, vegetables and dal, beans or another protein source.</p>
+            <p>Rice, vegetables and dal or beans.</p>
           </div>
         </article>
 
         <article class="meal-card">
-          <img
-            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
-            alt="A nourishing bowl of food">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+            alt="Balanced dinner">
           <div class="meal-content">
             <span class="meal-label">DINNER</span>
             <h3>Simple Balanced Dinner</h3>
-            <p>Chapati, cooked vegetables and lentils, or another balanced combination.</p>
+            <p>Chapati, cooked vegetables and lentils.</p>
           </div>
         </article>
       </div>
@@ -191,9 +187,10 @@
       <p>Log in to explore your personal healthy food dashboard.</p>
       <a href="login.html" class="primary-btn">Login Now →</a>
     </section>
+
   </main>
 
-  <!-- Dashboard appears after demo login -->
+  <!-- Dashboard -->
   <main id="dashboard" class="section dashboard hidden">
     <span class="tag">YOUR HEALTHY SPACE</span>
     <h1>Welcome to Healthy Bites! 🌿</h1>
@@ -218,7 +215,7 @@
       <article class="food-card">
         <div class="food-icon">💧</div>
         <h3>Stay Hydrated</h3>
-        <p>Drink water regularly and pay attention to thirst.</p>
+        <p>Drink water regularly.</p>
       </article>
     </div>
 
@@ -237,3 +234,4 @@
 
 </body>
 </html>
+
