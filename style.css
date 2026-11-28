@@ -1,0 +1,555 @@
+
+/* GENERAL STYLES */
+:root {
+  --green: #21834a;
+  --dark-green: #155b35;
+  --light-green: #edf8ef;
+  --white: #ffffff;
+  --text: #26352b;
+  --muted: #68766c;
+  --border: #e1ebe3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section {
+  padding: 75px 8%;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--green);
+  background: #e9f6ec;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+  min-height: 76px;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--dark-green);
+  font-size: 23px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar nav a:hover,
+.back-link:hover {
+  color: var(--green);
+}
+
+.login-btn {
+  background: var(--green);
+  color: white !important;
+  padding: 9px 22px;
+  border-radius: 8px;
+}
+
+/* BUTTONS */
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 23px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+  font-family: inherit;
+}
+
+.primary-btn {
+  color: white;
+  background: var(--green);
+}
+
+.primary-btn:hover {
+  background: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: #e8f3ea;
+  color: var(--dark-green);
+}
+
+.secondary-btn:hover {
+  background: #d6eadb;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 510px;
+  padding: 65px 8%;
+  background: linear-gradient(135deg, #f3fbf3, #e4f4e7);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero h1 {
+  color: var(--dark-green);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 365px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px #174a291c;
+}
+
+/* INTRODUCTION */
+.intro {
+  text-align: center;
+  max-width: 950px;
+  margin: auto;
+}
+
+.intro h2,
+.section-heading h2 {
+  font-size: 32px;
+  color: var(--dark-green);
+  margin: 12px 0;
+}
+
+.intro p,
+.section-heading p {
+  color: var(--muted);
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+/* FOOD CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.food-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #155b3510;
+}
+
+.food-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.food-card h3 {
+  color: var(--dark-green);
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.food-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* NUTRITION TIPS */
+.tips-section {
+  background: #f3faf4;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  background: white;
+  padding: 23px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+}
+
+.tip-item > span {
+  font-size: 30px;
+}
+
+.tip-item h3 {
+  color: var(--dark-green);
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.tip-item p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* HEALTHY MEAL IDEAS */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.meal-card {
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.meal-card img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+}
+
+.meal-content {
+  padding: 22px;
+}
+
+.meal-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--green);
+  letter-spacing: 1px;
+}
+
+.meal-content h3 {
+  color: var(--dark-green);
+  margin: 8px 0;
+}
+
+.meal-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CALL TO ACTION */
+.cta-section {
+  background: var(--dark-green);
+  color: white;
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.cta-section p {
+  margin-bottom: 25px;
+  color: #e0eee3;
+}
+
+.cta-section .primary-btn {
+  background: white;
+  color: var(--dark-green);
+}
+
+/* DASHBOARD */
+.dashboard {
+  min-height: 65vh;
+}
+
+.dashboard h1 {
+  color: var(--dark-green);
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.dashboard-intro {
+  margin-bottom: 30px;
+  color: var(--muted);
+}
+
+.dashboard-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* LOGIN PAGE */
+.login-page {
+  min-height: 100vh;
+  background: #f0f8f1;
+  display: flex;
+  flex-direction: column;
+}
+
+.back-link {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.login-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 38px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px #174a2912;
+  border: 1px solid var(--border);
+}
+
+.login-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.login-card h1 {
+  color: var(--dark-green);
+  font-size: 28px;
+  margin: 10px 0;
+  line-height: 1.3;
+}
+
+.login-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.login-card label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 15px 0 6px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbdace;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.login-card input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #21834a18;
+}
+
+.login-card form .primary-btn {
+  margin-top: 10px;
+}
+
+.demo-details {
+  background: var(--light-green);
+  padding: 16px;
+  border-radius: 9px;
+  margin-top: 23px;
+  font-size: 14px;
+}
+
+.demo-details strong {
+  color: var(--dark-green);
+}
+
+.demo-details p {
+  margin-top: 5px;
+}
+
+.demo-details code {
+  background: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.message {
+  font-size: 13px;
+  margin: 10px 0;
+  color: #b42318;
+}
+
+.small-note {
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* FOOTER */
+.footer {
+  background: #f5f8f5;
+  border-top: 1px solid var(--border);
+  padding: 23px 6%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .navbar nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .card-grid,
+  .meal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar nav {
+    gap: 12px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 50px 6%;
+  }
+
+  .hero {
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-image img {
+    height: 240px;
+  }
+
+  .intro h2,
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .card-grid,
+  .tips-grid,
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 27px 22px;
+  }
+
+  .dashboard h1 {
+    font-size: 29px;
+  }
+
+  .cta-section h2 {
+    font-size: 25px;
+  }
+}

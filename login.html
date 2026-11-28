@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Healthy Bites</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="login-page">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🥗 Healthy Bites</a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </header>
+
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="login-icon">🌿</div>
+      <span class="tag">WELCOME BACK</span>
+      <h1>Login to Your Account</h1>
+      <p class="login-description">
+        Continue exploring healthy food and better eating habits.
+      </p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required>
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+
+        <p id="loginMessage" class="message" role="status"></p>
+
+        <button type="submit" class="primary-btn full-width">
+          Login →
+        </button>
+      </form>
+
+      <div class="demo-details">
+        <strong>Demo Login Details</strong>
+        <p>Username: <code>student</code></p>
+        <p>Password: <code>healthy123</code></p>
+      </div>
+
+      <p class="small-note">
+        This is a front-end demonstration. It does not use a real account system.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Healthy Bites | Healthy Food Awareness Project</p>
+  </footer>
+
+</body>
+</html>
