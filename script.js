@@ -54,23 +54,50 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // RETURN TO FOOD CATEGORIES
-  const explore = document.getElementById("exploreAgain");
+    // FOOD CATEGORY DETAILS
+  const foodDetails = {
+    fruits: {
+      title: "Fruits 🍎",
+      description: "Apples, bananas and oranges provide vitamins, minerals and fibre. Fruits support a balanced diet."
+    },
+    vegetables: {
+      title: "Vegetables 🥦",
+      description: "Carrots, spinach and broccoli provide vitamins, minerals and fibre."
+    },
+    grains: {
+      title: "Whole Grains 🌾",
+      description: "Oats, brown rice and millets provide energy and fibre."
+    },
+    protein: {
+      title: "Protein Foods 🥚",
+      description: "Eggs, beans, lentils and nuts provide protein for growth and repair."
+    },
+    calcium: {
+      title: "Calcium Rich Foods 🥛",
+      description: "Milk, curd and ragi provide calcium that supports healthy bones and teeth."
+    },
+    water: {
+      title: "Water 💧",
+      description: "Water helps maintain body temperature and supports digestion and hydration."
+    }
+  };
 
-  if (explore) {
-    explore.addEventListener("click", function (event) {
-      event.preventDefault();
+  const detailBox = document.getElementById("foodDetails");
 
-      if (home && dashboard) {
-        dashboard.classList.add("hidden");
-        home.classList.remove("hidden");
+  document.querySelectorAll("[data-food]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      const food = foodDetails[card.dataset.food];
 
-        window.location.hash = "categories";
-        document.getElementById("categories").scrollIntoView({
-          behavior: "smooth"
+      if (food && detailBox) {
+        detailBox.innerHTML =
+          "<h2>" + food.title + "</h2><p>" + food.description + "</p>";
+
+        detailBox.classList.remove("hidden");
+        detailBox.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
         });
       }
     });
-  }
-
-});
+  });
 
