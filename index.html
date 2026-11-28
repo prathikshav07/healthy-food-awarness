@@ -49,6 +49,7 @@
       </p>
     </section>
 
+    <!-- FOOD CATEGORIES -->
     <section class="section" id="categories">
       <div class="section-heading">
         <span class="tag">EXPLORE</span>
@@ -96,10 +97,17 @@
 
       </div>
 
-      <!-- Selected food category details appear here -->
-      <div id="foodDetails" class="food-card hidden" aria-live="polite"></div>
+      <!-- FOOD DETAILS -->
+      <div id="foodDetails" class="food-card hidden" aria-live="polite">
+        <h2 id="foodTitle"></h2>
+        <p id="foodDescription"></p>
+        <button type="button" id="closeFoodDetails" class="secondary-btn">
+          Close Details
+        </button>
+      </div>
     </section>
 
+    <!-- NUTRITION TIPS -->
     <section class="tips-section section" id="tips">
       <div class="section-heading">
         <span class="tag">GOOD HABITS</span>
@@ -142,6 +150,7 @@
       </div>
     </section>
 
+    <!-- MEAL IDEAS -->
     <section class="section" id="meals">
       <div class="section-heading">
         <span class="tag">GET INSPIRED</span>
@@ -190,7 +199,7 @@
 
   </main>
 
-  <!-- Dashboard -->
+  <!-- DASHBOARD -->
   <main id="dashboard" class="section dashboard hidden">
     <span class="tag">YOUR HEALTHY SPACE</span>
     <h1>Welcome to Healthy Bites! 🌿</h1>
@@ -232,6 +241,65 @@
     <p>Eat healthy, stay healthy!</p>
   </footer>
 
+  <!-- CATEGORY CLICK FUNCTION -->
+  <script>
+    const foodInformation = {
+      fruits: {
+        title: "🍎 Fruits",
+        description: "Apples, bananas, oranges, mangoes and papayas provide vitamins, minerals and fibre. Eating a variety of fruits supports a balanced diet."
+      },
+      vegetables: {
+        title: "🥦 Vegetables",
+        description: "Spinach, carrots, broccoli and beans provide important vitamins, minerals and fibre."
+      },
+      grains: {
+        title: "🌾 Whole Grains",
+        description: "Oats, brown rice, whole wheat and millets provide energy and dietary fibre."
+      },
+      protein: {
+        title: "🥚 Protein Foods",
+        description: "Eggs, beans, lentils, nuts and milk provide protein that helps the body grow and repair tissues."
+      },
+      calcium: {
+        title: "🥛 Calcium-Rich Foods",
+        description: "Milk, curd, cheese and ragi provide calcium, which supports healthy bones and teeth."
+      },
+      water: {
+        title: "💧 Water",
+        description: "Water helps regulate body temperature, supports digestion and keeps the body hydrated."
+      }
+    };
+
+    document.querySelectorAll("[data-food]").forEach(function(card) {
+      function showFoodDetails() {
+        const food = foodInformation[card.dataset.food];
+
+        if (!food) return;
+
+        document.getElementById("foodTitle").textContent = food.title;
+        document.getElementById("foodDescription").textContent = food.description;
+
+        const details = document.getElementById("foodDetails");
+        details.classList.remove("hidden");
+        details.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      card.addEventListener("click", showFoodDetails);
+
+      card.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showFoodDetails();
+        }
+      });
+    });
+
+    document.getElementById("closeFoodDetails").addEventListener("click", function() {
+      document.getElementById("foodDetails").classList.add("hidden");
+    });
+  </script>
+
 </body>
 </html>
+
 
