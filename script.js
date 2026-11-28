@@ -1,6 +1,7 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
-  // LOGIN PAGE
+  // LOGIN
   const loginForm = document.getElementById("loginForm");
 
   if (loginForm) {
@@ -13,14 +14,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (username === "student" && password === "healthy123") {
         sessionStorage.setItem("healthyBitesLoggedIn", "true");
-        window.location.href = "./index.html#dashboard";
+        window.location.href = "index.html#dashboard";
       } else {
         message.textContent = "Incorrect username or password!";
       }
     });
   }
 
-  // HOME PAGE DASHBOARD
+  // HOME AND DASHBOARD
   const home = document.getElementById("homeContent");
   const dashboard = document.getElementById("dashboard");
 
@@ -49,16 +50,35 @@ document.addEventListener("DOMContentLoaded", function () {
   if (logout) {
     logout.addEventListener("click", function () {
       sessionStorage.removeItem("healthyBitesLoggedIn");
-      window.location.href = "./index.html";
+      window.location.href = "index.html";
     });
   }
 
-  // RETURN TO FOOD CATEGORIES
-    // FOOD CATEGORY DETAILS
+  // EXPLORE FOOD CATEGORIES
+  const explore = document.getElementById("exploreAgain");
+
+  if (explore) {
+    explore.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      if (home && dashboard) {
+        dashboard.classList.add("hidden");
+        home.classList.remove("hidden");
+        window.location.hash = "categories";
+
+        const categories = document.getElementById("categories");
+        if (categories) {
+          categories.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  }
+
+  // FOOD CATEGORY DETAILS
   const foodDetails = {
     fruits: {
       title: "Fruits 🍎",
-      description: "Apples, bananas and oranges provide vitamins, minerals and fibre. Fruits support a balanced diet."
+      description: "Apples, bananas and oranges provide vitamins, minerals and fibre."
     },
     vegetables: {
       title: "Vegetables 🥦",
@@ -70,15 +90,15 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     protein: {
       title: "Protein Foods 🥚",
-      description: "Eggs, beans, lentils and nuts provide protein for growth and repair."
+      description: "Eggs, beans, lentils and nuts provide protein."
     },
     calcium: {
       title: "Calcium Rich Foods 🥛",
-      description: "Milk, curd and ragi provide calcium that supports healthy bones and teeth."
+      description: "Milk, curd and ragi provide calcium for bones and teeth."
     },
     water: {
       title: "Water 💧",
-      description: "Water helps maintain body temperature and supports digestion and hydration."
+      description: "Water supports hydration and digestion."
     }
   };
 
@@ -90,7 +110,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (food && detailBox) {
         detailBox.innerHTML =
-          "<h2>" + food.title + "</h2><p>" + food.description + "</p>";
+          "<h2>" + food.title + "</h2><p>" +
+          food.description + "</p>";
 
         detailBox.classList.remove("hidden");
         detailBox.scrollIntoView({
@@ -100,4 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
+
+});
+
 
