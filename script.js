@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
   // LOGIN PAGE
@@ -74,3 +73,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
